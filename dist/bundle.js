@@ -1732,10 +1732,11 @@
       ctx.textBaseline = "bottom";
       const cyb = vh - pad;
       let cxp = pad + 236 * k;
-      const sLabel = o.sound ? "SOUND ON" : "SOUND OFF";
+      const sLabel = o.sound ? "SOUND ON" : o.blocked ? "TAP FOR SOUND" : "SOUND OFF";
       const sW = spacedWidth(ctx, sLabel, 1.6 * k);
-      ctx.globalAlpha = ta * (o.sound ? 1 : 0.8);
-      ctx.fillStyle = o.sound ? accent : ink;
+      const blink = o.blocked && !o.sound ? 0.55 + 0.45 * Math.abs(Math.sin((T || 0) * 3.2)) : 1;
+      ctx.globalAlpha = ta * (o.sound ? 1 : 0.8) * blink;
+      ctx.fillStyle = o.sound || o.blocked ? accent : ink;
       spaced(ctx, sLabel, cxp, cyb, 1.6 * k);
       rects.sound = { x: cxp - 10 * k, y: cyb - 24 * k, w: sW + 20 * k, h: 30 * k };
       cxp += sW + 36 * k;
@@ -1993,7 +1994,7 @@ void main(){ vUv = aPos * 0.5 + 0.5; vUv.y = 1.0 - vUv.y; gl_Position = vec4(aPo
       state.vel *= 0.86;
       if (state.vel < 4e-3) state.vel = 0;
       placeHits(render());
-      if (playing || state.vel > 0) kick();
+      if (playing || state.vel > 0 || state.blocked) kick();
     };
     const prepareAudio = () => {
       if (!audio) return Promise.resolve();
@@ -2074,8 +2075,34 @@ void main(){ vUv = aPos * 0.5 + 0.5; vUv.y = 1.0 - vUv.y; gl_Position = vec4(aPo
         seekAudio(state.T);
         const p = audio.play();
         if (p && p.catch) p.catch(() => {
+          if (!gestured) onBlocked();
         });
       }
+      kick();
+    };
+    let gestured = false;
+    let unlockArmed = false;
+    let userMuted = false;
+    const armUnlock = () => {
+      if (unlockArmed) return;
+      unlockArmed = true;
+      const types = ["pointerdown", "pointerup", "touchend", "keydown", "click"];
+      const unlock = (e) => {
+        if (e.target === hitSound) return;
+        if (e.type === "keydown" && /^[mr]$/i.test(e.key || "")) return;
+        types.forEach((t) => window.removeEventListener(t, unlock, true));
+        gestured = true;
+        state.blocked = false;
+        if (!userMuted) state.sound = true;
+        syncAudio();
+      };
+      types.forEach((t) => window.addEventListener(t, unlock, true));
+    };
+    const onBlocked = () => {
+      if (gestured || state.blocked) return;
+      state.blocked = true;
+      state.sound = false;
+      armUnlock();
       kick();
     };
     const startPlay = () => {
@@ -2115,11 +2142,19 @@ void main(){ vUv = aPos * 0.5 + 0.5; vUv.y = 1.0 - vUv.y; gl_Position = vec4(aPo
       state.sp = 0;
       state.page = 0;
       state.scrollPx = 0;
+      gestured = true;
+      state.blocked = false;
+      if (!userMuted) state.sound = true;
       onScroll();
       startPlay();
     };
     const toggleSound = () => {
       state.sound = !state.sound;
+      userMuted = !state.sound;
+      if (state.sound) {
+        state.blocked = false;
+        gestured = true;
+      }
       syncAudio();
     };
     let lastY = window.scrollY || 0;
@@ -2405,8 +2440,9 @@ void main(){ vUv = aPos * 0.5 + 0.5; vUv.y = 1.0 - vUv.y; gl_Position = vec4(aPo
       scrollPx: 0,
       section: 0,
       sectionName: "INDEX",
-      sound: false,
-      replay: false
+      sound: true,
+      replay: false,
+      blocked: false
     };
     let contentDirty = true;
     const resize = () => {
@@ -2549,6 +2585,7 @@ void main(){ vUv = aPos * 0.5 + 0.5; vUv.y = 1.0 - vUv.y; gl_Position = vec4(aPo
         sectionName: state.sectionName,
         sound: state.sound,
         replay: state.replay,
+        blocked: state.blocked,
         controls: !window.__RENDER
       });
     };
