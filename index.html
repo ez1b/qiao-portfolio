@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>QIAO — Product Designer · UI Designer · AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="QIAO — Product Designer, UI Designer, AI. Portfolio 2026.">
+<meta name="theme-color" content="#08070C">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- 首屏：内容层 + HUD 层。视频播完定格在最后一帧，滚动时字标归位成导航 -->
+<canvas id="out"></canvas>
+<div id="band-top"></div>
+<div id="band-bot"></div>
+<canvas id="hud"></canvas>
+
+<nav id="nav" aria-label="主导航">
+  <a href="#work">WORK</a>
+  <a href="#about">ABOUT</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<div id="hudhit">
+  <button id="hit-sound" type="button" aria-label="开启或关闭声音"></button>
+  <button id="hit-replay" type="button" aria-label="重播首屏动效"></button>
+</div>
+
+<div id="hint" aria-hidden="true">SCROLL<i></i></div>
+
+<!-- 滚动轨道：这一段滚动用来把字标从中心送到左上角 -->
+<div id="track"></div>
+
+<main>
+  <!-- ============ 01 WORK ============ -->
+  <section id="work" data-sec="WORK">
+    <header class="sec-head">
+      <div class="sec-no" data-reveal="decode" data-text="01 / 03">01 / 03</div>
+      <h2 class="sec-title" data-reveal="up" data-d="60">WORK</h2>
+      <div class="sec-meta" data-reveal="up" data-d="120">SELECTED PROJECTS<br>2024 — 2026</div>
+      <div class="rule" data-reveal="line" data-d="40"></div>
+    </header>
+
+    <p class="work-note" data-reveal="up"><b>■</b> PROJECT DATA PENDING — 作品内容待填入，下面是版式骨架</p>
+
+    <div class="work-grid">
+      <article class="slot">
+        <div class="slot-frame" data-reveal="fade">
+          <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+          <span class="slot-cross"></span>
+          <span class="slot-tag">AWAITING</span>
+          <span class="slot-ratio">16:9</span>
+        </div>
+        <div class="slot-meta" data-reveal="up" data-d="80">
+          <span class="slot-no">01</span>
+          <span class="slot-name">PROJECT 01</span>
+          <span class="slot-desc">— / —</span>
+        </div>
+      </article>
+      <article class="slot">
+        <div class="slot-frame" data-reveal="fade" data-d="120">
+          <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+          <span class="slot-cross"></span>
+          <span class="slot-tag">AWAITING</span>
+          <span class="slot-ratio">16:9</span>
+        </div>
+        <div class="slot-meta" data-reveal="up" data-d="200">
+          <span class="slot-no">02</span>
+          <span class="slot-name">PROJECT 02</span>
+          <span class="slot-desc">— / —</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 02 ABOUT ============ -->
+  <section id="about" data-sec="ABOUT">
+    <header class="sec-head">
+      <div class="sec-no" data-reveal="decode" data-text="02 / 03">02 / 03</div>
+      <h2 class="sec-title" data-reveal="up" data-d="60">ABOUT</h2>
+      <div class="sec-meta" data-reveal="up" data-d="120">PRODUCT · UI · AI<br>THREE DISCIPLINES</div>
+      <div class="rule" data-reveal="line" data-d="40"></div>
+    </header>
+
+    <p class="statement" data-reveal="up">
+      I design products end to end — the structure behind them, the interface that carries them,
+      and the <em>AI</em> that makes them do more.
+    </p>
+
+    <div class="caps">
+      <div class="cap">
+        <canvas data-gfx="orbit" aria-hidden="true"></canvas>
+        <div class="cap-no" data-reveal="decode" data-text="01 — ORBIT">01 — ORBIT</div>
+        <h3 data-reveal="up" data-d="60">PRODUCT DESIGNER</h3>
+        <p data-reveal="up" data-d="120">From problem framing to shipped product — structure, flow, and the decisions that hold it together.</p>
+      </div>
+      <div class="cap">
+        <canvas data-gfx="grid" aria-hidden="true"></canvas>
+        <div class="cap-no" data-reveal="decode" data-text="02 — GRID">02 — GRID</div>
+        <h3 data-reveal="up" data-d="60">UI DESIGNER</h3>
+        <p data-reveal="up" data-d="120">Design systems, components, and the details that make an interface feel inevitable.</p>
+      </div>
+      <div class="cap">
+        <canvas data-gfx="field" aria-hidden="true"></canvas>
+        <div class="cap-no" data-reveal="decode" data-text="03 — FIELD">03 — FIELD</div>
+        <h3 data-reveal="up" data-d="60">AI</h3>
+        <p data-reveal="up" data-d="120">Prompt systems, agent workflows, and generative pipelines — designed in, not bolted on.</p>
+      </div>
+    </div>
+
+    <div class="skills" data-reveal="up">
+      <span>PRODUCT STRATEGY</span><span>USER RESEARCH</span><span>INTERACTION DESIGN</span>
+      <span>DESIGN SYSTEMS</span><span>PROTOTYPING</span><span>AI WORKFLOW</span><span>PROMPT ENGINEERING</span>
+    </div>
+  </section>
+
+  <!-- ============ 03 CONTACT ============ -->
+  <section id="contact" data-sec="CONTACT">
+    <header class="sec-head">
+      <div class="sec-no" data-reveal="decode" data-text="03 / 03">03 / 03</div>
+      <h2 class="sec-title" data-reveal="up" data-d="60">CONTACT</h2>
+      <div class="sec-meta" data-reveal="up" data-d="120">LET'S TALK<br>2026</div>
+      <div class="rule" data-reveal="line" data-d="40"></div>
+    </header>
+
+    <div class="status" data-reveal="up"><i></i>AVAILABLE FOR WORK</div>
+    <div data-reveal="up" data-d="80">
+      <a class="mail" href="mailto:hello@qiao.design">hello@qiao.design</a>
+    </div>
+
+    <div class="links" data-reveal="up" data-d="160">
+      <a href="#contact">EMAIL</a>
+      <a href="#contact">LINKEDIN</a>
+      <a href="#contact">DRIBBBLE</a>
+      <a href="#contact">GITHUB</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 QIAO — PRODUCT DESIGNER · UI DESIGNER · AI</span>
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">BACK TO TOP ↑</a>
+  </footer>
+</main>
+
+<audio id="bgm" preload="auto"></audio>
+<script>if (location.search.indexOf('render') >= 0) { window.__RENDER = true; document.body.classList.add('render'); }</script>
+<script src="dist/bundle.js"></script>
+</body>
+</html>
